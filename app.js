@@ -156,7 +156,7 @@ function drawScreen(){
  }).join('');
  by('regions').innerHTML=screenGroups.map(([label,start,end])=>'<section class="screenregion"><h2>'+label+' <small>'+ (end-start)+'</small></h2><table><thead><tr><th>Pelabuhan</th>'+displayMetrics.map(m=>'<th>'+m.name+(m.categories?'':'<br>('+m.unit+')')+'</th>').join('')+'</tr></thead><tbody>'+records.slice(start,end).map(({p,x})=>{
   const name=p.short.split(' (')[0].replace(/^Perikanan /,'').replace(/^PPP /,'');
-  return '<tr><td><b>'+esc(name)+'</b><span>'+(x?'<i aria-hidden="true">'+weatherIcon(x.weather,x.local)+'</i> '+esc(x.weather||'Cuaca belum tersedia'):'Tidak tersedia')+'</span>'+gustBadge(number(x?.wind_gust),number(x?.wind_speed))+'</td>'+displayMetrics.map(m=>'<td>'+chip(m,number(x?.[m.key]))+(x&&m.direction?directionText(x[m.direction]):'')+'</td>').join('')+'</tr>';
+  return '<tr><td><b>'+esc(name)+'</b><span>'+(x?'<i aria-hidden="true">'+weatherIcon(x.weather,x.local)+'</i> '+esc(x.weather||'Cuaca belum tersedia'):'Tidak tersedia')+'</span>'+gustBadge(number(x?.wind_gust),number(x?.wind_speed))+'</td>'+displayMetrics.map(m=>'<td>'+chip(m,number(x?.[m.key]))+(x&&m.direction?directionText(x[m.direction],m.key):'')+'</td>').join('')+'</tr>';
  }).join('')+'</tbody></table></section>').join('');
 }
 by('screenLegends').innerHTML=waveGuide()+compassGuide();
