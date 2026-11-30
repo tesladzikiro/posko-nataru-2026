@@ -143,3 +143,37 @@
   filter: invert(1) hue-rotate(180deg) brightness(1.1);
   mix-blend-mode: screen;
 }
+/* =========================================================
+   PERBAIKAN KONTRAS HEADER & BARIS SELANG-SELING (ZEBRA)
+   ========================================================= */
+
+#screen .screenregion thead,
+#screen .screenregion thead tr,
+#screen .screenregion th {
+  background: #0d1923 !important;
+  color: #94a3b8 !important;
+}
+
+#screen .screenregion tbody tr,
+#screen .screenregion tbody tr:nth-child(odd) {
+  background: transparent !important;
+}
+
+#screen .screenregion tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+
+/* Merapikan posisi arah angin & arus agar selalu tepat di bawah angka */
+#screen .screenregion td {
+  vertical-align: middle !important;
+}
+
+#screen .dir {
+  display: flex !important;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin-top: 3px;
+  font-size: 0.78em;
+}
