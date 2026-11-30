@@ -6,3 +6,140 @@
 #screen .resumeheading{font-size:clamp(14px,1.1vw,23px);line-height:1.15;color:#fff1cb;margin:0}#screen .screenfoot{margin-top:auto}.screenregion td:nth-child(2) .valchip{max-width:6.2em;line-height:1.12}
 .monitor-guide{background:#143843;color:#f5fbfc;border-top:3px solid #7a9d99;padding:.55vh .55vw}.monitor-guide h3{font-size:clamp(13px,1vw,20px);margin:0 0 .4vh;color:#ffe5a9}.wave-guide{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.35vh .55vw;font-size:clamp(11px,.85vw,18px)}.wave-guide li{display:flex;align-items:center;justify-content:space-between;gap:3px}.wave-guide span{white-space:nowrap}.wave-guide .valchip{border:1px solid #ffffff55}.rose{display:grid;grid-template-columns:repeat(3,1fr);gap:.25vh;text-align:center;align-items:center}.rose span{display:flex;justify-content:center;align-items:baseline;gap:4px;font-size:clamp(11px,.79vw,17px);white-space:nowrap}.rose b{color:#ffe6a8}.rose i{color:#a7d6ce;line-height:1}.monitor-guide p{font-size:clamp(11px,.8vw,17px);margin:.35vh 0 0;text-align:center}@media(max-width:1200px){.wave-guide li{align-items:flex-start;flex-direction:column}.rose span{white-space:normal}}
 #screenLegends{display:grid;grid-template-columns:1.85fr 1fr;gap:.7vw;margin-top:auto}#screenLegends .monitor-guide{border-radius:8px;padding:.65vh .75vw}#screenLegends .wave-guide{grid-template-columns:repeat(7,minmax(0,1fr));gap:.35vw}#screenLegends .wave-guide li{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.45vh}#screenLegends .wave-guide .valchip{line-height:1.15}#screenLegends .compass-guide{display:flex;align-items:center;gap:1vw}#screenLegends .compass-guide img{width:clamp(65px,8vh,104px);height:auto;border-radius:7px}.compass-guide p{text-align:left}.screenregion td:first-child span{font-weight:550}.screenregion td:first-child i{font-size:1.15em}#screen .screenfoot{margin-top:0}@media(max-width:950px){#screenLegends{grid-template-columns:1fr}#screenLegends .wave-guide{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}}
+/* =========================================================
+   UPGRADE MODE DISPLAY (#display) - FULL DARK COMMAND CENTER
+   ========================================================= */
+
+#screen {
+  background: radial-gradient(circle at top right, #0f2933 0%, #09131a 60%, #060d12 100%) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Sembunyikan tombol kontrol secara halus sampai kursor mendekat */
+#screen .screenbuttons {
+  opacity: 0.18;
+  transition: opacity 0.25s ease;
+}
+#screen .screenbuttons:hover,
+#screen .screenbuttons:focus-within {
+  opacity: 1;
+}
+
+/* Grid 4 Wilayah: Tinggi seragam (stretch) & Full Dark Mode */
+#screen #regions {
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+
+#screen .screenregion {
+  background: rgba(15, 28, 38, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#screen .screenregion h2 {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+  padding: 10px 12px !important;
+}
+
+#screen .screenregion h2 small {
+  background: rgba(56, 189, 248, 0.15) !important;
+  color: #7dd3fc !important;
+}
+
+/* Tabel Dark Mode & Tipografi Angka Stabil */
+#screen .screenregion table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#screen .screenregion th {
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+  font-weight: 600;
+}
+
+#screen .screenregion td {
+  color: #e2e8f0 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.07) !important;
+}
+
+#screen .screenregion tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+#screen .screenregion td b {
+  color: #f8fafc !important;
+}
+
+#screen .screenregion td span {
+  color: #94a3b8 !important;
+}
+
+/* Logika Warna Chip: Tenang (Subtle) vs Waspada (Solid) */
+#screen .valchip.calm {
+  background: rgba(148, 163, 184, 0.1) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  font-weight: 500;
+}
+
+#screen .valchip.alert,
+#screen #highlights .valchip,
+#screen .wave-guide .valchip {
+  background: var(--chip-bg) !important;
+  color: var(--chip-fg) !important;
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+#screen .valchip.nodata {
+  background: rgba(100, 116, 139, 0.25) !important;
+  color: #94a3b8 !important;
+}
+
+/* Panah Arah Mata Angin */
+#screen .dir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #94a3b8 !important;
+  margin-top: 2px;
+}
+
+#screen .dir-arrow {
+  display: inline-block;
+  font-style: normal;
+  font-size: 0.9em;
+  line-height: 1;
+  color: #38bdf8;
+}
+
+/* Badge Gusty */
+#screen .gust {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* Menyatukan Kompas & Legenda ke Tema Gelap */
+#screen .monitor-guide {
+  background: rgba(15, 28, 38, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+
+#screen .compass-guide img {
+  background: transparent !important;
+  filter: invert(1) hue-rotate(180deg) brightness(1.1);
+  mix-blend-mode: screen;
+}
