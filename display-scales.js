@@ -42,7 +42,7 @@ function chip(m, v) {
   return '<b class="valchip ' + state + '" style="--chip-bg:#' + color + ';--chip-fg:' + fg + '" title="' + esc(rangeLabel(m, i)) + ' ' + m.unit + '">' + (m.categories ? m.categories[i] : fmt(v)) + '</b>';
 }
 
-function directionText(value) {
+function directionText(value, metricKey) {
   const map = {
     'Utara': { s: 'U', deg: 0 },
     'Timur Laut': { s: 'TL', deg: 45 },
@@ -54,7 +54,9 @@ function directionText(value) {
     'Barat Laut': { s: 'BL', deg: 315 }
   };
   const d = map[value];
-  const arrow = d ? '<i class="dir-arrow" style="transform:rotate(' + d.deg + 'deg)">↑</i>' : '';
+  // Angin dibalik 180° (datang dari T -> panah menunjuk ke B), Arus tetap searah tujuan
+  const deg = d ? (metricKey === 'wind_speed' ? (d.deg + 180) % 360 : d.deg) : 0;
+  const arrow = d ? '<i class="dir-arrow" style="transform:rotate(' + deg + 'deg)">↑</i>' : '';
   return '<small class="dir" title="' + esc(value || 'Arah belum tersedia') + '">' + arrow + esc(d ? d.s : (value || '—')) + '</small>';
 }
 
