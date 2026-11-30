@@ -13,9 +13,9 @@ function displayBand(m, v) {
   return m.bounds.findLastIndex(b => v >= b);
 }
 
-// Menentukan apakah nilai perlu disorot warna solid (Waspada/Siaga/Ekstrem)
+// Menentukan apakah nilai perlu disorot warna solid (Gelombang selalu tampil sesuai legenda)
 function isAlertCondition(m, v, bandIndex) {
-  if (m.key === 'wave_height') return bandIndex >= 2;      // Sedang (>= 1.25 m) ke atas
+  if (m.key === 'wave_height') return true;                // Selalu tampilkan warna sesuai legenda
   if (m.key === 'wind_speed') return v >= 15;              // >= 15 kt
   if (m.key === 'visibility') return bandIndex <= 1;       // < 4.8 km
   if (m.key === 'current_speed') return v >= 1.2;          // >= 1.2 kt
