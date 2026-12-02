@@ -1,12 +1,207 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posko Nataru 2027 · Cuaca 31 Pelabuhan</title><link rel="stylesheet" href="style.css?v=display-a-3">
-<header><div class="wrap brand"><span class="mark" aria-hidden="true">≋</span> BMKG Maritim <span class="station">Tanjung Priok</span><button id="screenlink">▣ &nbsp; Mode Display</button><a href="#guide">Panduan baca</a></div></header>
-<main class="wrap"><section class="hero"><div class="herotext"><p class="eyebrow">POSKO NATAL 2026 &amp; TAHUN BARU 2027</p><h1>Cuaca pelabuhan</h1><p>Pantau angin, jarak pandang, dan arus di 31 pelabuhan DKI Jakarta, Kepulauan Seribu, dan Jawa Barat.</p></div><div class="harbour" aria-hidden="true"><div class="moon"></div><div class="beam"></div><div class="tower"></div><div class="dock"></div><div class="water"></div></div></section>
-<section class="control"><div class="sectionhead"><div><p class="eyebrow">PRAKIRAAN BMKG</p><h2>Pilih waktu dan wilayah</h2></div><button id="refresh">↻ &nbsp; Perbarui data</button></div><div class="shortcuts" aria-label="Pilihan tanggal cepat"><button data-offset="0">Hari ini</button><button data-offset="1">Besok</button><button data-date="2026-12-25">25 Des · Natal</button><button data-date="2027-01-01">1 Jan · Tahun Baru</button></div><section class="filters"><label>Tanggal WIB<input type="date" id="day"></label><label>Periode WIB<select id="shift"><option value="0,24">Sehari penuh</option><option value="0,6">Dini hari · 00.00–05.59</option><option value="6,12">Pagi · 06.00–11.59</option><option value="12,18">Siang–sore · 12.00–17.59</option><option value="18,24">Malam · 18.00–23.59</option></select></label><label>Wilayah<select id="region"><option value="">Semua wilayah</option><option>DKI &amp; Kepulauan Seribu</option><option>Utara Jawa Barat</option><option>Selatan Jawa Barat</option></select></label></section>
-</section><div id="notice" role="status"></div><div class="sectionhead"><h2>Sorotan pelabuhan</h2><span id="context"></span></div><p id="empty" hidden></p><section id="cards" aria-label="Ekstrem pada pilihan aktif"></section>
-<section class="sheet"><div class="thead"><div><h2>Jelajahi pelabuhan</h2><span id="count"></span></div><input id="search" type="search" aria-label="Cari pelabuhan" placeholder="Cari nama atau kode…"></div><div class="views"><button id="listview" aria-pressed="true">Resume Pelabuhan</button><button id="tableview" aria-pressed="false">Matriks petugas</button></div><div id="portlist"></div><div id="matrix" class="scroll" hidden><table><thead><tr><th>Pelabuhan</th><th>Wilayah</th><th><button data-key="wind_gust">Gusty maks. ↕</button></th><th><button data-key="visibility">Jarak pandang min. ↕</button></th><th><button data-key="current_speed">Arus maks. ↕</button></th><th>Waktu prakiraan¹</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<details id="guide"><summary>Panduan membaca prakiraan</summary><dl><dt>Gusty</dt><dd>Tiupan angin sesaat. Angka yang lebih besar berarti tiupan lebih kuat. Resume Pelabuhan memakai km/jam, sedangkan matriks petugas memakai knot.</dd><dt>Jarak pandang</dt><dd>Perkiraan jarak objek masih dapat terlihat. Semakin kecil angkanya, semakin terbatas pandangannya.</dd><dt>Arus laut</dt><dd>Kecepatan gerakan air. Pada rincian, arah arus menunjukkan ke mana air bergerak. Satu knot setara 1,852 km/jam.</dd><dt>Waktu dan peringatan</dt><dd>Jam menunjukkan waktu prakiraan dalam WIB. Sorotan membandingkan pelabuhan pada filter aktif. Lihat <a href="https://maritim.bmkg.go.id/" target="_blank" rel="noopener">informasi dan peringatan resmi BMKG</a> untuk briefing.</dd></dl></details><footer>¹ Jumlah titik waktu yang tersedia pada periode pilihan. Klik nama pelabuhan untuk rincian, waktu terbit, dan sumber BMKG. Jam ekstrem menunjukkan kemunculan pertama jika nilainya sama.</footer></main>
-<section id="screen" hidden aria-label="Mode Display Posko"><div class="screenhead"><div class="screenbrand"><div class="logotile"><img src="bmkg.svg" alt="Logo BMKG"></div><div><p>BMKG MARITIM TANJUNG PRIOK</p><h1>Posko Natal 2026 &amp; Tahun Baru 2027</h1></div></div><div class="screenbuttons"><button id="full">Layar penuh</button><button id="exitdisplay">Keluar display</button></div></div><div class="displaymeta"><strong id="screenTime">Memuat prakiraan…</strong><span id="screenStatus"></span></div><h2 class="resumeheading">Resume Wilayah Pelabuhan Tertinggi setiap Parameter</h2><div id="highlights"></div><div id="regions"></div><div id="screenLegends"></div><div class="screenfoot"><span>Angin menunjukkan arah asal · Arus menunjukkan arah tujuan</span><span>data otomatis terupdate setiap 15 menit</span></div></section><dialog id="detail"><button id="close" autofocus>Tutup</button><div id="info"></div></dialog><script src="display-scales.js?v=display-a-3"></script><script src="app.js?v=display-a-3"></script></html>
-<link rel="stylesheet" href="style.css?v=display-a-4">
-...
-<script src="display-scales.js?v=display-a-7"></script>
-<script src="app.js?v=display-a-7"></script>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Posko Nataru 2027 · Cuaca 31 Pelabuhan</title>
+    <link rel="stylesheet" href="style.css?v=display-a-4" />
+    <link rel="stylesheet" href="peta/leaflet.css" />
+    <link rel="stylesheet" href="peta/peta.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand">
+        <span class="mark" aria-hidden="true">≋</span> BMKG Maritim
+        <span class="station">Tanjung Priok</span
+        ><button id="maplink">Mode Peta</button
+        ><button id="screenlink">▣ &nbsp; Mode Display</button
+        ><a href="#guide">Panduan baca</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="herotext">
+          <p class="eyebrow">POSKO NATAL 2026 &amp; TAHUN BARU 2027</p>
+          <h1>Cuaca pelabuhan</h1>
+          <p>
+            Pantau angin, jarak pandang, dan arus di 31 pelabuhan DKI Jakarta,
+            Kepulauan Seribu, dan Jawa Barat.
+          </p>
+        </div>
+        <div class="harbour" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="beam"></div>
+          <div class="tower"></div>
+          <div class="dock"></div>
+          <div class="water"></div>
+        </div>
+      </section>
+      <section class="control">
+        <div class="sectionhead">
+          <div>
+            <p class="eyebrow">PRAKIRAAN BMKG</p>
+            <h2>Pilih waktu dan wilayah</h2>
+          </div>
+          <button id="refresh">↻ &nbsp; Perbarui data</button>
+        </div>
+        <div class="shortcuts" aria-label="Pilihan tanggal cepat">
+          <button data-offset="0">Hari ini</button
+          ><button data-offset="1">Besok</button
+          ><button data-date="2026-12-25">25 Des · Natal</button
+          ><button data-date="2027-01-01">1 Jan · Tahun Baru</button>
+        </div>
+        <section class="filters">
+          <label>Tanggal WIB<input type="date" id="day" /></label
+          ><label
+            >Periode WIB<select id="shift">
+              <option value="0,24">Sehari penuh</option>
+              <option value="0,6">Dini hari · 00.00–05.59</option>
+              <option value="6,12">Pagi · 06.00–11.59</option>
+              <option value="12,18">Siang–sore · 12.00–17.59</option>
+              <option value="18,24">Malam · 18.00–23.59</option>
+            </select></label
+          ><label
+            >Wilayah<select id="region">
+              <option value="">Semua wilayah</option>
+              <option>DKI &amp; Kepulauan Seribu</option>
+              <option>Utara Jawa Barat</option>
+              <option>Selatan Jawa Barat</option>
+            </select></label
+          >
+        </section>
+      </section>
+      <div id="notice" role="status"></div>
+      <div class="sectionhead">
+        <h2>Sorotan pelabuhan</h2>
+        <span id="context"></span>
+      </div>
+      <p id="empty" hidden></p>
+      <section id="cards" aria-label="Ekstrem pada pilihan aktif"></section>
+      <section class="sheet">
+        <div class="thead">
+          <div>
+            <h2>Jelajahi pelabuhan</h2>
+            <span id="count"></span>
+          </div>
+          <input
+            id="search"
+            type="search"
+            aria-label="Cari pelabuhan"
+            placeholder="Cari nama atau kode…"
+          />
+        </div>
+        <div class="views">
+          <button id="listview" aria-pressed="true">Resume Pelabuhan</button
+          ><button id="tableview" aria-pressed="false">Matriks petugas</button
+          ><button id="mapview" aria-pressed="false">Peta pelabuhan</button>
+        </div>
+        <section id="mapmode" hidden>
+          <div class="maplayout">
+            <aside class="mapside">
+              <label>Pelabuhan<select id="mapport"></select></label>
+              <div id="mapinfo"></div>
+            </aside>
+            <div id="mapcanvas" aria-label="Peta prakiraan 31 pelabuhan"></div>
+          </div>
+          <div class="maptime">
+            <button id="mapplay">Putar</button
+            ><label
+              >Waktu prakiraan WIB <output id="mapstamp"></output
+              ><input type="range" id="maprange" min="0" max="0" value="0"
+            /></label>
+          </div>
+        </section>
+        <div id="portlist"></div>
+        <div id="matrix" class="scroll" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Pelabuhan</th>
+                <th>Wilayah</th>
+                <th><button data-key="wind_gust">Gusty maks. ↕</button></th>
+                <th>
+                  <button data-key="visibility">Jarak pandang min. ↕</button>
+                </th>
+                <th><button data-key="current_speed">Arus maks. ↕</button></th>
+                <th>Waktu prakiraan¹</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <details id="guide">
+        <summary>Panduan membaca prakiraan</summary>
+        <dl>
+          <dt>Gusty</dt>
+          <dd>
+            Tiupan angin sesaat. Angka yang lebih besar berarti tiupan lebih
+            kuat. Resume Pelabuhan memakai km/jam, sedangkan matriks petugas
+            memakai knot.
+          </dd>
+          <dt>Jarak pandang</dt>
+          <dd>
+            Perkiraan jarak objek masih dapat terlihat. Semakin kecil angkanya,
+            semakin terbatas pandangannya.
+          </dd>
+          <dt>Arus laut</dt>
+          <dd>
+            Kecepatan gerakan air. Pada rincian, arah arus menunjukkan ke mana
+            air bergerak. Satu knot setara 1,852 km/jam.
+          </dd>
+          <dt>Waktu dan peringatan</dt>
+          <dd>
+            Jam menunjukkan waktu prakiraan dalam WIB. Sorotan membandingkan
+            pelabuhan pada filter aktif. Lihat
+            <a href="https://maritim.bmkg.go.id/" target="_blank" rel="noopener"
+              >informasi dan peringatan resmi BMKG</a
+            >
+            untuk briefing.
+          </dd>
+        </dl>
+      </details>
+      <footer>
+        ¹ Jumlah titik waktu yang tersedia pada periode pilihan. Klik nama
+        pelabuhan untuk rincian, waktu terbit, dan sumber BMKG. Jam ekstrem
+        menunjukkan kemunculan pertama jika nilainya sama.
+      </footer>
+    </main>
+    <section id="screen" hidden aria-label="Mode Display Posko">
+      <div class="screenhead">
+        <div class="screenbrand">
+          <div class="logotile"><img src="bmkg.svg" alt="Logo BMKG" /></div>
+          <div>
+            <p>BMKG MARITIM TANJUNG PRIOK</p>
+            <h1>Posko Natal 2026 &amp; Tahun Baru 2027</h1>
+          </div>
+        </div>
+        <div class="screenbuttons">
+          <button id="full">Layar penuh</button
+          ><button id="exitdisplay">Keluar display</button>
+        </div>
+      </div>
+      <div class="displaymeta">
+        <strong id="screenTime">Memuat prakiraan…</strong
+        ><span id="screenStatus"></span>
+      </div>
+      <h2 class="resumeheading">
+        Resume Wilayah Pelabuhan Tertinggi setiap Parameter
+      </h2>
+      <div id="highlights"></div>
+      <div id="regions"></div>
+      <div id="screenLegends"></div>
+      <div class="screenfoot">
+        <span>Angin menunjukkan arah asal · Arus menunjukkan arah tujuan</span
+        ><span>data otomatis terupdate setiap 15 menit</span>
+      </div>
+    </section>
+    <dialog id="detail">
+      <button id="close" autofocus>Tutup</button>
+      <div id="info"></div>
+    </dialog>
+    <script src="display-scales.js?v=display-a-7"></script>
+    <script src="peta/leaflet.js"></script>
+    <script src="peta/peta.js"></script>
+    <script src="app.js?v=peta-2"></script>
+  </body>
+</html>
