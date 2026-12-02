@@ -32,3 +32,20 @@ function directionText(value){
  return '<small class="dir" title="'+esc(value||'Arah belum tersedia')+'">'+esc(short[value]||value||'—')+'</small>';
 }
 function gustBadge(v,wind){return Number.isFinite(v)&&v>15&&Number.isFinite(wind)&&wind>=0&&wind<=v?'<small class="gust">Gusty '+fmt(v)+' (kt)</small>':''}
+function directionText(value, metricKey) {
+  const map = {
+    'Utara': { s: 'U', deg: 0 },
+    'Timur Laut': { s: 'TL', deg: 45 },
+    'Timur': { s: 'T', deg: 90 },
+    'Tenggara': { s: 'TG', deg: 135 },
+    'Selatan': { s: 'S', deg: 180 },
+    'Barat Daya': { s: 'BD', deg: 225 },
+    'Barat': { s: 'B', deg: 270 },
+    'Barat Laut': { s: 'BL', deg: 315 }
+  };
+  const d = map[value];
+  // Angin dibalik 180° (datang dari T -> panah menunjuk ke B), Arus tetap searah tujuan
+  const deg = d ? (metricKey === 'wind_speed' ? (d.deg + 180) % 360 : d.deg) : 0;
+  const arrow = d ? '<i class="dir-arrow" style="transform:rotate(' + deg + 'deg)">↑</i>' : '';
+  return '<small class="dir" title="' + esc(value || 'Arah belum tersedia') + '">' + arrow + esc(d ? d.s : (value || '—')) + '</small>';
+}
